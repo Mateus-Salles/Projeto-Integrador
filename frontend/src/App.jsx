@@ -1,44 +1,24 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-
-import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
-import Tasks from "./pages/Tasks";
+import Login from "./pages/Login";
+import {Routes, Route} from 'react-router-dom'
 import Clientes from "./pages/Clientes";
 import Projetos from "./pages/Projetos";
+import Tarefas from "./pages/Tarefas";
 import Usuarios from "./pages/Usuarios";
 import Modelos from "./pages/Modelos";
-import AlterarSenha from "./pages/AlterarSenha";
-import RotaProtegida from "./components/RotaProtegida";
-import RotaPublica from "./components/RotaPublica";
 
-function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<RotaPublica><Login /></RotaPublica>} />
-
-        <Route path="/dashboard" element={<RotaProtegida><Dashboard /></RotaProtegida>} />
-        <Route path="/tarefas" element={<RotaProtegida><Tasks /></RotaProtegida>} />
-        <Route path="/projetos" element={<RotaProtegida><Projetos /></RotaProtegida>} />
-        <Route path="/senha" element={<RotaProtegida><AlterarSenha /></RotaProtegida>} />
-
-        <Route
-          path="/clientes"
-          element={<RotaProtegida somenteAdmin><Clientes /></RotaProtegida>}
-        />
-        <Route
-          path="/modelos"
-          element={<RotaProtegida somenteAdmin><Modelos /></RotaProtegida>}
-        />
-        <Route
-          path="/usuarios"
-          element={<RotaProtegida somenteAdmin><Usuarios /></RotaProtegida>}
-        />
-
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
-  );
+function App(){
+  return(
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/" element={<Dashboard />} />
+      <Route path="/clientes" element={<Clientes />} />
+      <Route path="/projetos" element={<Projetos />} />  
+      <Route path="/tarefas" element={<Tarefas />} />  
+      <Route path="/usuarios" element={<Usuarios />} />
+      <Route path="/modelos" element={<Modelos />} />
+    </Routes>
+  )
 }
 
 export default App;
